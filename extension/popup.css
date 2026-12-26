@@ -898,3 +898,48 @@ select {
 .inline-status button.danger:hover {
   background: #f9dbd9;
 }
+
+/* Simplified UI overrides (v1.1.0): hide filename, quality, and raw kind select */
+#video-filename-group,
+#video-filename-custom,
+#quality-group,
+#kind-select-hidden {
+  display: none !important;
+}
+
+.kind-icon-toggle {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 4px 0 2px;
+}
+
+.kind-icon-btn {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f5f5f5;
+  color: #333;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.kind-icon-btn:hover {
+  background: #eaeaea;
+}
+
+.kind-icon-btn.is-active {
+  background: #16a34a;
+  border-color: #15803d;
+  color: #fff;
+}

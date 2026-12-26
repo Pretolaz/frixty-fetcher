@@ -3362,8 +3362,35 @@ function guessDefaultName(title, kind, fnMode) {
 }
 
 function selectedVideoFilenameMode() {
-  return el("video-filename-mode")?.value ?? DEFAULT_FILENAME_SCHEME;
+  return "title-source";
 }
+
+// Wire the simplified Video / Audio icon toggle buttons to the hidden #kind select.
+(function initKindIconToggle() {
+  const btnVideo = document.getElementById("kind-btn-video");
+  const btnAudio = document.getElementById("kind-btn-audio");
+  const kindSel = document.getElementById("kind");
+  if (!btnVideo || !btnAudio || !kindSel) return;
+
+  const sync = (value) => {
+    const isAudio = value === "audio";
+    btnVideo.classList.toggle("is-active", !isAudio);
+    btnVideo.setAttribute("aria-pressed", String(!isAudio));
+    btnAudio.classList.toggle("is-active", isAudio);
+    btnAudio.setAttribute("aria-pressed", String(isAudio));
+  };
+
+  const selectKind = (value) => {
+    kindSel.value = value;
+    sync(value);
+    kindSel.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+
+  btnVideo.addEventListener("click", () => selectKind("combined"));
+  btnAudio.addEventListener("click", () => selectKind("audio"));
+  kindSel.addEventListener("change", () => sync(kindSel.value));
+  sync(kindSel.value || "combined");
+})();
 
 // ytdlpEscapeTemplate escapes the one character yt-dlp's output template
 // language treats as special (%) so free-form user input ends up as a

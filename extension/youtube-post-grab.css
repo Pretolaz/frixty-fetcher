@@ -7,49 +7,52 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 38px;
+  height: 38px;
   margin: 0 8px 0 0;
-  padding: 0 16px;
-  height: 36px;
+  padding: 0;
   border: none;
-  border-radius: 18px;
-  background: var(--yt-spec-badge-chip-background, rgba(0, 0, 0, 0.05));
-  color: var(--yt-spec-text-primary, #0f0f0f);
+  border-radius: 50%;
+  background: #16a34a;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   font: inherit;
   vertical-align: middle;
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease;
 }
 .ytdlp-yt-grab:hover {
-  background: rgba(0, 0, 0, 0.1);
+  background: #15803d;
+  transform: scale(1.06);
 }
 html[dark] .ytdlp-yt-grab,
 :root[dark] .ytdlp-yt-grab {
-  background: rgba(255, 255, 255, 0.1);
+  background: #16a34a;
   color: #fff;
 }
 .ytdlp-yt-grab svg {
+  display: block;
 }
 html[dark] .ytdlp-yt-grab:hover,
 :root[dark] .ytdlp-yt-grab:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: #15803d;
 }
 
-/* Shorts: circular button, slightly larger, stacked in the vertical
-   action column. Solid white circle (matching TikTok's grab button)
-   so the icon reads against any video background — Shorts can be
-   any color and the prior translucent-black background blended into
-   dark scenes, looking grey. */
+/* Shorts: circular green button, slightly larger. */
 .ytdlp-yt-grab-shorts {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   margin: 0 0 8px 0;
   padding: 0;
   border-radius: 50%;
-  background: #ffffff;
-  color: rgb(15, 15, 15);
+  background: #16a34a;
+  color: #fff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 .ytdlp-yt-grab-shorts:hover {
-  background: rgb(245, 245, 245);
+  background: #15803d;
 }
 
 .ytdlp-yt-grab.is-captured {

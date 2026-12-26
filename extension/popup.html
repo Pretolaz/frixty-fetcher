@@ -107,17 +107,41 @@
           </button>
         </div>
         <div class="card-controls">
-          <label class="card-control" id="video-filename-group">
+          <div class="kind-icon-toggle" role="group" aria-label="Tipo de download">
+            <button
+              type="button"
+              id="kind-btn-video"
+              class="kind-icon-btn is-active"
+              data-kind="combined"
+              title="Vídeo (com áudio)"
+              aria-pressed="true"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="15" height="14" rx="2" />
+                <path d="m17 10 5-3v10l-5-3z" />
+              </svg>
+              <span>Vídeo</span>
+            </button>
+            <button
+              type="button"
+              id="kind-btn-audio"
+              class="kind-icon-btn"
+              data-kind="audio"
+              title="Somente áudio"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+              <span>Áudio</span>
+            </button>
+          </div>
+          <label class="card-control" id="video-filename-group" hidden>
             <span>Filename</span>
             <select id="video-filename-mode">
-              <option value="title-uploader-source" selected>
-                [Title] -- [@Poster] -- [Source]
-              </option>
-              <option value="uploader-title-source">[@Poster] -- [Title] -- [Source]</option>
-              <option value="title-uploader">[Title] -- [@Poster]</option>
-              <option value="uploader-title">[@Poster] -- [Title]</option>
-              <option value="title">[Title]</option>
-              <option value="set">User set</option>
+              <option value="title-source" selected>[Title] -- [Source]</option>
             </select>
           </label>
           <input
@@ -127,15 +151,14 @@
             placeholder="Filename (no extension)"
             hidden
           />
-          <label class="card-control">
+          <label class="card-control" id="kind-select-hidden" hidden>
             <span>Kind</span>
             <select id="kind">
-              <option value="combined">Video + Audio</option>
-              <option value="video">Video only</option>
+              <option value="combined" selected>Video + Audio</option>
               <option value="audio">Audio only</option>
             </select>
           </label>
-          <label class="card-control" id="quality-group">
+          <label class="card-control" id="quality-group" hidden>
             <span>Quality</span>
             <select id="quality"></select>
           </label>

@@ -10,30 +10,26 @@
 (function () {
   if (window.__frixtyGrabButton) return;
 
-  // Same canonical download-tray path data every shared grab button uses.
-  // Per-site SVG sizing differs (FB uses 22px on tight chrome, TW uses
-  // 26px in tweet action rows) so we expose a builder that takes the size.
+  // Simple downward arrow icon (no Chrome-style download tray) for the
+  // round green overlay button.
   const FRIXTY_DOWNLOAD_TRAY_PATHS =
-    '<path data-part="arrow" d="M16 5.5v17"/>' +
-    '<path data-part="arrow" d="M9.8 17.2 16 23.4l6.2-6.2"/>' +
-    '<path data-part="tray" d="M5.2 21.4v4.1a3 3 0 0 0 3 3h15.6a3 3 0 0 0 3-3v-4.1"/>';
-  // Default 30px gives a high icon-to-button fill ratio inside
-  // per-site containers (e.g. ~0.83 in TikTok's 36px detail circle).
+    '<path data-part="arrow" d="M16 6v19"/>' +
+    '<path data-part="arrow" d="M8.5 17.5 16 25l7.5-7.5"/>';
   function fetchIconSvg(size) {
-    const s = size || 30;
+    const s = size || 22;
     return (
       '<svg id="frixty-download-tray" viewBox="0 0 32 32" width="' +
       s +
       '" height="' +
       s +
       '" ' +
-      'fill="none" stroke="currentColor" stroke-width="2.6" ' +
+      'fill="none" stroke="currentColor" stroke-width="3.2" ' +
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       FRIXTY_DOWNLOAD_TRAY_PATHS +
       "</svg>"
     );
   }
-  const FETCH_ICON_SVG = fetchIconSvg(30);
+  const FETCH_ICON_SVG = fetchIconSvg(22);
 
   const FLASH_MS = 1100;
 
