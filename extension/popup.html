@@ -170,35 +170,35 @@
             <summary>Ferramentas de imagem do vídeo</summary>
             <div class="youtube-image-actions-body">
               <section class="youtube-image-section" aria-labelledby="yt-thumbnail-section-title">
-                <h2 id="yt-thumbnail-section-title">Thumbnail</h2>
+                <h2 id="yt-thumbnail-section-title">Miniatura</h2>
                 <details class="thumbnail-preview" id="yt-thumbnail-preview" hidden>
-                  <summary>Video thumbnail preview</summary>
+                  <summary>Prévia da miniatura do vídeo</summary>
                   <img id="yt-thumbnail-preview-img" alt="" />
                 </details>
                 <button id="yt-save-thumb" type="button" class="primary">
-                  Download video thumbnail
+                  Baixar miniatura do vídeo
                 </button>
               </section>
               <section class="youtube-image-section" aria-labelledby="yt-frame-section-title">
-                <h2 id="yt-frame-section-title">Frames</h2>
+                <h2 id="yt-frame-section-title">Quadros (Frames)</h2>
                 <button id="yt-save-current-frame" type="button" class="primary">
-                  Download video's current frame
+                  Baixar quadro atual do vídeo
                 </button>
                 <button id="yt-go-current-frame" type="button" class="secondary">
-                  Go to current frame
+                  Ir para o quadro atual
                 </button>
                 <div class="frame-preview" id="yt-frame-preview" hidden>
                   <img id="yt-frame-preview-img" alt="" />
                   <div class="frame-preview-status" id="yt-frame-preview-status">
-                    Preview unavailable
+                    Prévia indisponível
                   </div>
                 </div>
                 <div class="timestamp-row">
                   <input id="yt-frame-slider" type="range" min="0" max="0" step="1" value="0" />
-                  <input id="yt-frame-time" type="text" value="0:00" aria-label="Timestamp" />
+                  <input id="yt-frame-time" type="text" value="0:00" aria-label="Tempo" />
                 </div>
                 <button id="yt-save-timestamp-frame" type="button" class="primary">
-                  Download frame at timestamp
+                  Baixar quadro neste tempo
                 </button>
               </section>
             </div>
@@ -208,43 +208,43 @@
             <div class="youtube-image-actions-body video-range-actions-body">
               <div class="range-preview-grid">
                 <div class="range-preview-pane">
-                  <div class="range-preview-label">Start frame</div>
+                  <div class="range-preview-label">Quadro inicial</div>
                   <div class="frame-preview" id="range-start-preview" hidden>
                     <img id="range-start-preview-img" alt="" />
                     <div class="frame-preview-status" id="range-start-preview-status">
-                      Preview unavailable
+                      Prévia indisponível
                     </div>
                   </div>
                 </div>
                 <div class="range-preview-pane">
-                  <div class="range-preview-label">End frame</div>
+                  <div class="range-preview-label">Quadro final</div>
                   <div class="frame-preview" id="range-end-preview" hidden>
                     <img id="range-end-preview-img" alt="" />
                     <div class="frame-preview-status" id="range-end-preview-status">
-                      Preview unavailable
+                      Prévia indisponível
                     </div>
                   </div>
                 </div>
               </div>
               <div class="range-control-row">
-                <input id="range-start-time" type="text" value="0:00" aria-label="Range start" />
+                <input id="range-start-time" type="text" value="0:00" aria-label="Início do trecho" />
                 <div class="dual-range" id="range-dual-slider">
                   <span class="dual-range-fill" aria-hidden="true"></span>
                   <input id="range-start-slider" type="range" min="0" max="0" step="1" value="0" />
                   <input id="range-end-slider" type="range" min="0" max="0" step="1" value="0" />
                 </div>
-                <input id="range-end-time" type="text" value="0:00" aria-label="Range end" />
+                <input id="range-end-time" type="text" value="0:00" aria-label="Fim do trecho" />
               </div>
               <div class="btn-row">
                 <button id="range-start-current" type="button" class="secondary">
-                  Set start to current video time
+                  Definir início no tempo atual
                 </button>
                 <button id="range-end-current" type="button" class="secondary">
-                  Set end to current video time
+                  Definir fim no tempo atual
                 </button>
               </div>
               <button id="range-download" type="button" class="primary">
-                Download selected range
+                Baixar trecho selecionado
               </button>
             </div>
           </details>
